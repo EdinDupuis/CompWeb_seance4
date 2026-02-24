@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 
-interface User{
+interface Post{
+    Userid: number;
     id: number;
-    name: string;
-    email: string;
-    phone: string;
+    title: string;
+    body: string;
 }
 
 function PostList() {
-    const [users, setUsers] = useState<User[]>([]);
+    const [posts, setPosts] = useState<Post[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [refreshKey, setRefreshKey] = useState(0);
@@ -24,7 +24,7 @@ function PostList() {
                 setLoading(true);
                 setError(null);
 
-                const response = await fetch('https://jsonplaceholder.typicode.com/users');
+                const response = await fetch('https://jsonplaceholder.typicode.com/posts');
 
                 // Vérifier si la réponse est OK
                 if (!response.ok) {
@@ -32,7 +32,7 @@ function PostList() {
                 }
 
                 const data = await response.json();
-                setUsers(data);
+                setPosts(data);
 
             } catch (error: unknown) {
                 setError(error.message); // error ? idk
@@ -56,7 +56,7 @@ function PostList() {
     }
 
     return <div>
-        <h1>Liste des Utilisateurs</h1>
+        <h1>Liste des posts d'utilisateurs</h1>
 
         <button onClick={handleRefresh}>Rafraîchir</button>
 
@@ -66,11 +66,10 @@ function PostList() {
 
         {!loading && !error && (
             <ul>
-                {users.map(user => (
-                    <li key={user.id}>
-                        <h3>{user.name}</h3>
-                        <p>Email : {user.email}</p>
-                        <p>Tél : {user.phone}</p>
+                {posts.map(post => (
+                    <li key={post.id}>
+                        <h3>{post.title}</h3>
+                        <p>{post.body}</p>
                     </li>
                 ))}
             </ul>

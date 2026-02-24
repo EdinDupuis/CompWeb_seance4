@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import {Link} from "react-router-dom";
 
 interface User{
     id: number;
@@ -72,9 +73,11 @@ function UserList() {
                         <p>Email : {user.email}</p>
                         <p>Tél : {user.phone}</p>
                     </li>
+                    // lien cliquable vers /posts/:id
                 ))}
             </ul>
         )}
+        <Link to="/">Retour à l'accueil</Link>
     </div>
         ;
 }
